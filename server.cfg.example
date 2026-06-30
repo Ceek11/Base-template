@@ -1,0 +1,47 @@
+# ESX Legacy - Base Template
+# Documentation: https://docs.esx-framework.org/
+# Copier ce fichier vers server.cfg et remplir les valeurs sensibles.
+
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
+sv_endpointPrivacy true
+
+## Serveur
+sv_hostname "ESX Legacy | Base Template"
+sets sv_projectName "ESX Legacy Base Template"
+sets sv_projectDesc "Template de base ESX Legacy prêt à configurer."
+sets tags "esx, esx-legacy, roleplay, template"
+sets locale "fr-FR"
+
+## Configuration
+sv_licenseKey "VOTRE_CLE_KEYMASTER"
+sv_maxclients 48
+sv_enforceGameBuild 3258
+set steam_webApiKey "none"
+set resources_useSystemChat true
+
+## OneSync & MySQL (obligatoire pour ESX Legacy)
+## OneSync : activer dans txAdmin > Settings > FXServer
+# set onesync on
+
+## MariaDB : si erreur auth_gssapi_client, exécuter dans HeidiSQL/phpMyAdmin :
+##   ALTER USER 'root'@'localhost' IDENTIFIED BY 'ton_mdp';
+##   FLUSH PRIVILEGES;
+set mysql_connection_string "mysql://user:password@127.0.0.1/es_extended?waitForConnections=true&charset=utf8mb4&authPlugins=mysql_native_password,caching_sha2_password"
+set mysql_ui false
+
+## Locale ESX
+setr esx:locale "fr"
+
+## Permissions admin
+add_principal group.admin group.user
+add_ace group.admin command allow
+add_ace group.admin command.quit deny
+add_ace resource.es_extended command.add_ace allow
+add_ace resource.es_extended command.add_principal allow
+add_ace resource.es_extended command.remove_principal allow
+add_ace resource.es_extended command.stop allow
+add_principal identifier.fivem:VOTRE_ID_FIVEM group.admin
+
+## Ressources
+exec resources.cfg

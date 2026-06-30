@@ -1,0 +1,28 @@
+# Cache serveur FiveM
+cache/
+
+# Artifacts FXServer (télécharger séparément)
+artifacts/
+
+# Config locale (secrets)
+server.cfg
+
+# txAdmin / runtime
+txData/
+
+# Base locale
+db/
+
+# Console
+.replxx_history
+
+# Fichiers locaux
+*.log
+*.db
+
+# Node modules (builders)
+node_modules/
+
+# OS
+Thumbs.db
+.DS_Store
